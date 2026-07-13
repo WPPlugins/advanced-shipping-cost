@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 					array('style' => 'margin-inline-end: -7px;')
 				) ?>
 			</th>
-			<th><?php esc_html_e('Cost per unit', 'advanced-shipping-cost') ?></th>
+			<th><?php esc_html_e('Cost per {{unitLabel}}', 'advanced-shipping-cost') ?></th>
 			<th></th>
 		</tr>
 	</thead>

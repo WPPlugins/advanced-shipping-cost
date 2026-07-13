@@ -4,7 +4,7 @@
  * Plugin Name: Advanced WooCommerce Shipping
  * Plugin URI: https://wordpress.org/plugins/advanced-shipping-cost/
  * Description: Flexible and complex shipping cost solution for WooCommerce. Calculate rates by weight, volume, or quantity with easy-to-define rules.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Codiepress
  * Author URI: https://codiepress.com/plugins/advanced-shipping-cost-pro/
  * Text Domain: advanced-shipping-cost
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('ADVANCED_SHIPPING_COST_FILE', __FILE__);
-define('ADVANCED_SHIPPING_COST_VERSION', '1.0.0');
+define('ADVANCED_SHIPPING_COST_VERSION', '1.1.0');
 define('ADVANCED_SHIPPING_COST_BASENAME', plugin_basename(__FILE__));
 define('ADVANCED_SHIPPING_COST_URI', trailingslashit(plugins_url('/', __FILE__)));
 define('ADVANCED_SHIPPING_COST_PATH', trailingslashit(plugin_dir_path(__FILE__)));
@@ -37,7 +37,7 @@ function advanced_shipping_cost_php_missing_notice() {
 	$notice = sprintf(
 		/* translators: 1 for plugin name, 2 for PHP */
 		esc_html__('%1$s need %2$s version 7.4.3 or greater.', 'advanced-shipping-cost'),
-		'<strong>Cart Based Shipping Cost</strong>',
+		'<strong>Advanced WooCommerce Shipping</strong>',
 		'<strong>PHP</strong>'
 	);
 
@@ -48,27 +48,4 @@ if (version_compare(PHP_VERSION, '7.4.3', '<')) {
 	return add_action('admin_notices', 'advanced_shipping_cost_php_missing_notice');
 }
 
-require_once ADVANCED_SHIPPING_COST_PATH . 'vendor/autoload.php';
 require_once ADVANCED_SHIPPING_COST_PATH . 'inc/class-main.php';
-
-
-
-/**
- * Initialize the plugin tracker
- *
- * @return void
- */
-function appsero_init_tracker_advanced_shipping_cost() {
-
-    if ( ! class_exists( 'Appsero\Client' ) ) {
-      require_once __DIR__ . '/appsero/src/Client.php';
-    }
-
-    $client = new Appsero\Client( 'f116f237-7d79-46bc-8226-772b3ad3bfba', 'Advanced WooCommerce Shipping - Flexible Shipping Cost by Weight, Volume &amp; Quantity - Codiepress', __FILE__ );
-
-    // Active insights
-    $client->insights()->init();
-
-}
-
-appsero_init_tracker_advanced_shipping_cost();

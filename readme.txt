@@ -3,9 +3,9 @@
 Contributors: codiepress, repon.wp
 Tags: shipping cost, advanced shipping, weight based shipping, quantity based shipping, flexible shipping
 Requires at least: 6.2  
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4  
-Stable tag: 1.0.0  
+Stable tag: 1.1.0
 License: GPLv3 or later  
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -121,16 +121,6 @@ This method is particularly useful for businesses dealing with **large, bulky, o
 
 👉 [Get Advanced Shipping Cost Pro](https://codiepress.com/plugins/advanced-shipping-cost-pro/?utm_campaign=advanced+shipping+cost&utm_source=readme&utm_medium=get+pro) – Unlock full flexibility and advanced shipping cost logic for WooCommerce.
 
-
-## Privacy Policy 
-Advanced WooCommerce Shipping – Flexible Shipping Cost by Weight, Volume &amp; Quantity – Codiepress uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
-
-Appsero SDK **does not gather any data by default.** The SDK only starts gathering basic telemetry data **when a user allows it via the admin notice**. We collect the data to ensure a great user experience for all our users. 
-
-Integrating Appsero SDK **DOES NOT IMMEDIATELY** start gathering data, **without confirmation from users in any case.**
-
-Learn more about how [Appsero collects and uses this data](https://appsero.com/privacy-policy/).
-
 == Frequently Asked Questions ==
 
 = Can I calculate shipping based on only certain products in the cart? =  
@@ -151,6 +141,12 @@ Yes! Each **Cost Layer** can include multiple **Variations**, and each variation
 4. Shipping Cost on Frontend
 
 == Changelog ==
+
+= 1.1.0 =  
+* Compatibility: Added support for WordPress 7.0.
+* New: Added a Cost Variation Mode option to either combine all matching cost variations or apply only the best matching variation.
+* New: Added a Shipping Cost Layer Calculation option to control how multiple shipping cost layers are calculated.
+* Improved: Updated the cost variation option from "If the quantity is above or equal to [input], apply only this cost variation" to "If the quantity is above [input], apply only this cost variation" for clearer behavior.
 
 = 1.0.0 =  
 * Initial release  

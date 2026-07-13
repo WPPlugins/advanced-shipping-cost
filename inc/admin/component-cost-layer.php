@@ -88,6 +88,31 @@ if (!defined('ABSPATH')) {
 		</tr>
 
 		<tr>
+			<th>
+				<?php esc_html_e('Cost Variation Mode', 'advanced-shipping-cost') ?>
+				<div class="field-note">
+					<?php esc_html_e('Control how multiple matched cost variations are calculated.', 'advanced-shipping-cost') ?>
+				</div>
+			</th>
+			<td>
+				<select v-model="cost_variation_mode">
+					<option value=""><?php esc_html_e('Apply best variation only', 'advanced-shipping-cost') ?></option>
+					<option value="sum_all"><?php esc_html_e('Combine all variations', 'advanced-shipping-cost') ?></option>
+				</select>
+
+				<div class="field-note">
+					<template v-if="!cost_variation_mode?.length">
+						<?php esc_html_e('If set to "Apply best matched variation only", only the best matched cost variation will be applied.', 'advanced-shipping-cost') ?>
+					</template>
+
+					<template v-if="'sum_all' == cost_variation_mode">
+						<?php esc_html_e('If set to Apply All Matched Variations, all matching variations based on {{based_on_title}} will be added together.', 'advanced-shipping-cost') ?>
+					</template>
+				</div>
+			</td>
+		</tr>
+
+		<tr>
 			<th style="vertical-align: top;">
 				<?php esc_html_e('Cost variations', 'advanced-shipping-cost') ?>
 				<div class="field-note">
@@ -102,16 +127,25 @@ if (!defined('ABSPATH')) {
 							<a @click.prevent="delete_cost_variation(index)" class="btn-delete btn-delete-cost-layer-variation dashicons dashicons-trash"></a>
 						</div>
 
-						<div class="cost-layer-variation-value">
+						<div class="cost-layer-variation-value" v-if="!cost_variation_mode || !cost_variation_mode.length">
 							<?php
 							printf(
 								/* translators: %s for input */
-								esc_html__('If the {{based_on_title}} is above or equal to %s{{measurement_unit}}, apply only this cost variation.', 'advanced-shipping-cost'),
+								esc_html__('If the {{based_on_title}} is above %s{{measurement_unit}}, apply only this cost variation.', 'advanced-shipping-cost'),
 								'<input type="number" v-model="variation.value" :placeholder="get_price_format">'
 							) ?>
 						</div>
 
-						<div class="field-row">							
+						<div class="cost-layer-variation-value" v-if="'sum_all' == cost_variation_mode">
+							<?php
+							printf(
+								/* translators: %s for input */
+								esc_html__('If the {{based_on_title}} is above %s{{measurement_unit}}, include this cost variation in the total calculated shipping cost.', 'advanced-shipping-cost'),
+								'<input type="number" v-model="variation.value" :placeholder="get_price_format">'
+							) ?>
+						</div>
+
+						<div class="field-row">
 							<?php esc_html_e('Calculation type', 'advanced-shipping-cost') ?>
 							<select v-model="variation.calculate_on">
 								<option value="flat_rate"><?php esc_html_e('Flat rate', 'advanced-shipping-cost') ?></option>
@@ -123,13 +157,16 @@ if (!defined('ABSPATH')) {
 							<input v-if="variation.calculate_on == 'cost_per_unit'" type="number" v-model="variation.cost_per_unit" placeholder="0.00">
 						</div>
 
-						<cost-ranges v-if="variation.calculate_on == 'cost_ranges'" :items="variation.cost_ranges"></cost-ranges>
+						<cost-ranges
+							:items="variation.cost_ranges"
+							v-if="variation.calculate_on == 'cost_ranges'"
+							:unit-label="calculate_on_measurement_unit"></cost-ranges>
 					</fieldset>
 				</div>
 
 				<button class="button button-icon button-large" @click.prevent="add_cost_variation()">
 					<span class="dashicons dashicons-lock" v-if="variations.length >= 2 && !this.$root.has_ability"></span>
-					<span class="dashicons dashicons-plus-alt" v-else></span> 
+					<span class="dashicons dashicons-plus-alt" v-else></span>
 					<?php esc_html_e('Add a new variation', 'advanced-shipping-cost') ?>
 				</button>
 			</td>

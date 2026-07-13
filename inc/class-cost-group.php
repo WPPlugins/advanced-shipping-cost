@@ -111,6 +111,10 @@ class Shipping_Cost_Group {
 		if (isset($data['meta_data'])) {
 			$this->meta_data = Utils::json_string_to_array($data['meta_data']);
 		}
+
+		if (empty($this->shipping_cost_layer_calculation)) {
+			$this->shipping_cost_layer_calculation = 'sum-all-shipping-cost';
+		}
 	}
 
 	/**
@@ -305,7 +309,7 @@ class Shipping_Cost_Group {
 	 * @return float
 	 */
 	public function get_shipping_cost() {
-		$cart_item_key_added = $layer_prices = array();
+		$layer_prices = array();
 
 		$cost_layers = $this->cost_layers;
 		if (!is_array($cost_layers) || count($cost_layers) == 0) {
@@ -352,12 +356,6 @@ class Shipping_Cost_Group {
 
 			$value_calculate_with = 0;
 			foreach ($cart_items as $cart_item_key => $cart_item) {
-				if (in_array($cart_item_key, $cart_item_key_added)) {
-					continue;
-				}
-
-				$cart_item_key_added[] = $cart_item_key;
-
 				if ('weight' === $calculate_based_on) {
 					$value_calculate_with += $cart_item['weight'];
 				}
@@ -409,28 +407,57 @@ class Shipping_Cost_Group {
 					$variation['value'] = 0;
 				}
 
+				$variation['start_value'] = $variation['value'];
+
 				return $variation;
 			}, $variations);
 
-			usort($variations, fn($a, $b) => $b['value'] <=> $a['value']);
+			usort($variations, fn($a, $b) => $a['value'] <=> $b['value']);
 
-			$variations = array_filter($variations, fn($item) => $value_calculate_with >= $item['value']);
+			$variations = array_filter($variations, fn($item) => $value_calculate_with > $item['value']);
 			if (count($variations) == 0) {
 				continue;
 			}
 
-			$matched_variation = reset($variations);
-			if ('flat_rate' === $matched_variation['calculate_on']) {
-				$layer_prices[$layer_key] = floatval($matched_variation['flat_rate']);
+			foreach ($variations as $variation_index => $variation_item) {
+				if ($variation_index > 0) {
+					$variations[$variation_index - 1]['end_value'] = $variation_item['value'];
+				}
 			}
 
-			if ('cost_per_unit' === $matched_variation['calculate_on']) {
-				$layer_prices[$layer_key] = floatval($matched_variation['cost_per_unit']) * $value_calculate_with;
+			if (count($variations) > 0) {
+				$last_item_index = count($variations) - 1;
+				$variations[$variation_index]['end_value'] = $value_calculate_with;
 			}
 
-			if ('cost_ranges' === $matched_variation['calculate_on']) {
-				$layer_prices[$layer_key] = $this->get_cost_ranges_prices($matched_variation['cost_ranges'], $value_calculate_with);
+			if (empty($shipping_cost_layer['cost_variation_mode'])) {
+				$last_varition_item = array_merge(end($variations), array('start_value' => 0, 'end_value' => $value_calculate_with));
+				$variations = array($last_varition_item);
 			}
+
+			foreach ($variations as $variation_item) {
+				$unit_size = $variation_item['end_value'] - $variation_item['start_value'];
+
+				if ('flat_rate' === $variation_item['calculate_on']) {
+					$layer_prices[] = floatval($variation_item['flat_rate']);
+				}
+
+				if ('cost_per_unit' === $variation_item['calculate_on']) {
+					$layer_prices[] = floatval($variation_item['cost_per_unit']) * $unit_size;
+				}
+
+				if ('cost_ranges' === $variation_item['calculate_on']) {
+					$layer_prices[] = $this->get_cost_ranges_prices($variation_item['cost_ranges'], $unit_size);
+				}
+			}
+		}
+
+		if ('highest-shipping-cost' === $this->shipping_cost_layer_calculation) {
+			return max($layer_prices);
+		}
+
+		if ('lowest-shipping-cost' === $this->shipping_cost_layer_calculation) {
+			return min($layer_prices);
 		}
 
 		return floatval(array_sum($layer_prices));

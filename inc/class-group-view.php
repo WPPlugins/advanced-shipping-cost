@@ -47,13 +47,18 @@ final class Group_View {
 	 * @return array
 	 */
 	public function add_group_settings($options) {
+		$options['shipping_cost_layer_calculation'] = array(
+			'priority' => 5,
+			'callback' => array($this, 'shipping_cost_layer_calculation'),
+		);
+
 		$options['shipping_rate_visibility'] = array(
-			'priority' => 1,
+			'priority' => 10,
 			'callback' => array($this, 'shipping_rate_visibility'),
 		);
 
 		$options['shipping_rate_visibility_min_cost'] = array(
-			'priority' => 1.1,
+			'priority' => 10.1,
 			'callback' => array($this, 'shipping_rate_visibility_min_cost'),
 		);
 
@@ -108,6 +113,47 @@ final class Group_View {
 			</th>
 			<td>
 				<input class="full-width" type="number" v-model="min_shipping_cost" min="0">
+			</td>
+		</tr>
+	<?php
+	}
+
+	/**
+	 * Calculation setings of shipping cost layer
+	 * 
+	 * @since 1.1.0
+	 * @return void
+	 */
+	public function shipping_cost_layer_calculation() { ?>
+		<tr>
+			<th style="vertical-align: top;">
+				<?php esc_html_e('Shipping Cost Layer Calculation', 'advanced-shipping-cost') ?>
+				<div class="field-note">
+					<?php esc_html_e('Choose how the final shipping cost is calculated when multiple shipping cost layers apply.', 'advanced-shipping-cost') ?>
+				</div>
+			</th>
+			<td>
+				<div class="advanced-shipping-cost-option-group">
+					<label>
+						<input type="radio" v-model="shipping_cost_layer_calculation" value="sum-all-shipping-cost">
+						<?php esc_html_e('Sum All Shipping Cost Layers', 'advanced-shipping-cost') ?>
+					</label>
+
+					<label>
+						<input type="radio" v-model="shipping_cost_layer_calculation" value="highest-shipping-cost">
+						<?php esc_html_e('Apply the Highest Shipping Cost', 'advanced-shipping-cost') ?>
+					</label>
+
+					<label>
+						<input type="radio" v-model="shipping_cost_layer_calculation" value="lowest-shipping-cost">
+						<?php esc_html_e('Apply the Lowest Shipping Cost', 'advanced-shipping-cost') ?>
+					</label>
+				</div>
+
+				<div class="field-note">
+					<?php esc_html_e('When multiple shipping cost layers apply, choose whether to sum all costs or use only the highest or lowest shipping cost.', 'advanced-shipping-cost') ?>
+				</div>
+
 			</td>
 		</tr>
 	<?php
