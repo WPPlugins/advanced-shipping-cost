@@ -3,9 +3,9 @@
 Contributors: codiepress, repon.wp
 Tags: shipping cost, advanced shipping, weight based shipping, quantity based shipping, flexible shipping
 Requires at least: 6.2  
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4  
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3 or later  
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,6 +19,18 @@ Flexible and complex shipping cost solution for WooCommerce. Calculate rates by 
 With a clean and user-friendly interface, you can create multiple shipping cost layers and combine them to generate accurate shipping rates for any type of product. No coding knowledge needed.
 
 Perfect for businesses looking to offer **accurate shipping fees**, this plugin supports multi-layered logic and cost variations. Build complex shipping rules by combining **shipping classes**, **product taxonomies**, and **cost ranges**, so you can charge the right amount every time.
+
+### Looking for Complete Shipping & Checkout Control? Try ShipQora
+
+Take full control of your WooCommerce store's checkout logic with **[ShipQora - All-in-One Shipping Solution](https://wordpress.org/plugins/shipqora/)**.
+
+Whether you need to manage complex shipping rules or streamline your checkout flow, **ShipQora** allows you to:
+
+* **Configure Dynamic Shipping Rates:** Set up flexible, rule-based shipping options tailored to cart totals, weight, item quantity, or location.
+* **Control Shipping & Payment Visibility:** Easily hide or display specific shipping methods and payment options based on conditional logic.
+* **Optimize Order Rules:** Create tailored checkout conditions without writing a single line of code.
+
+Upgrade your store's flexibility and deliver a seamless checkout experience for every customer with **ShipQora**.
 
 ### 🎥 Video Tutorial: How to Configure Advanced Shipping Cost
 Want a step-by-step guide to help you set up the plugin? Watch our full video tutorial below:
@@ -141,6 +153,9 @@ Yes! Each **Cost Layer** can include multiple **Variations**, and each variation
 4. Shipping Cost on Frontend
 
 == Changelog ==
+
+= 1.1.1 =  
+* WordPress 7.1 Compatibility Check
 
 = 1.1.0 =  
 * Compatibility: Added support for WordPress 7.0.

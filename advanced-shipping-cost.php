@@ -4,7 +4,7 @@
  * Plugin Name: Advanced WooCommerce Shipping
  * Plugin URI: https://wordpress.org/plugins/advanced-shipping-cost/
  * Description: Flexible and complex shipping cost solution for WooCommerce. Calculate rates by weight, volume, or quantity with easy-to-define rules.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: Codiepress
  * Author URI: https://codiepress.com/plugins/advanced-shipping-cost-pro/
  * Text Domain: advanced-shipping-cost
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('ADVANCED_SHIPPING_COST_FILE', __FILE__);
-define('ADVANCED_SHIPPING_COST_VERSION', '1.1.0');
+define('ADVANCED_SHIPPING_COST_VERSION', '1.1.1');
 define('ADVANCED_SHIPPING_COST_BASENAME', plugin_basename(__FILE__));
 define('ADVANCED_SHIPPING_COST_URI', trailingslashit(plugins_url('/', __FILE__)));
 define('ADVANCED_SHIPPING_COST_PATH', trailingslashit(plugin_dir_path(__FILE__)));

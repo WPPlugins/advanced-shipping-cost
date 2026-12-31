@@ -42,7 +42,10 @@ final class Main {
 		require_once ADVANCED_SHIPPING_COST_PATH . 'inc/class-admin.php';
 		require_once ADVANCED_SHIPPING_COST_PATH . 'inc/class-group-view.php';
 		require_once ADVANCED_SHIPPING_COST_PATH . 'inc/class-cost-group.php';
-		require_once ADVANCED_SHIPPING_COST_PATH . 'inc/class-suggested-plugin.php';
+		
+		if (!class_exists('\Codiepress\Suggested_Plugin')) {
+			require_once ADVANCED_SHIPPING_COST_PATH . 'inc/class-suggested-plugin.php';
+		}
 
 		$this->init();
 	}
